@@ -1,5 +1,7 @@
 import type { Risk } from "@/api/risks";
 
+import { countBySeverity } from "@/lib/riskSeverity";
+
 import {
   ResponsiveContainer,
   BarChart,
@@ -18,35 +20,17 @@ export default function RiskSeverityChart({
   risks,
 }: Props) {
 
+  // Severity bands come from lib/riskSeverity so this chart, the badges on
+  // every risk page and the backend all agree on what "Critical" means.
+  const counts = countBySeverity(
+    risks.map((risk) => risk.risk_score)
+  );
+
   const data = [
-    {
-      name: "Low",
-      value: risks.filter(
-        (risk) => risk.risk_score <= 5
-      ).length,
-    },
-    {
-      name: "Medium",
-      value: risks.filter(
-        (risk) =>
-          risk.risk_score > 5 &&
-          risk.risk_score <= 10
-      ).length,
-    },
-    {
-      name: "High",
-      value: risks.filter(
-        (risk) =>
-          risk.risk_score > 10 &&
-          risk.risk_score < 15
-      ).length,
-    },
-    {
-      name: "Critical",
-      value: risks.filter(
-        (risk) => risk.risk_score >= 15
-      ).length,
-    },
+    { name: "Low", value: counts.Low },
+    { name: "Medium", value: counts.Medium },
+    { name: "High", value: counts.High },
+    { name: "Critical", value: counts.Critical },
   ];
 
   return (

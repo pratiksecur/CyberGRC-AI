@@ -3,6 +3,7 @@ from datetime import date
 from sqlalchemy.orm import Session
 
 from app.auth.visibility import get_visible_user_ids
+from app.core.risk_severity import is_critical
 
 from app.models.audit import Audit
 from app.models.audit_finding import AuditFinding
@@ -59,9 +60,9 @@ OPEN_FINDING_STATUSES = {
     "In Progress",
 }
 
-# Keep this consistent with the existing dashboard
-# critical-risk threshold.
-CRITICAL_RISK_THRESHOLD = 15
+# The severity bands live in app.core.risk_severity so the dashboard,
+# the risk report and this page cannot drift apart again. This module
+# previously carried its own CRITICAL_RISK_THRESHOLD = 15.
 
 
 # ==========================================================
@@ -901,8 +902,7 @@ def get_grc_intelligence_overview(
         critical_risks=sum(
             1
             for risk in risks
-            if risk.risk_score
-            > CRITICAL_RISK_THRESHOLD
+            if is_critical(risk.risk_score)
         ),
 
         risks_with_controls=sum(
