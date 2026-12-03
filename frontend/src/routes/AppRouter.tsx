@@ -63,6 +63,7 @@ const Settings = lazy(() => import("@/pages/settings/Settings"));
 const Register = lazy(() => import("@/pages/auth/Register"));
 const Users = lazy(() => import("@/pages/users/Users"));
 const AuditLog = lazy(() => import("@/pages/audit-log/AuditLog"));
+const NotFound = lazy(() => import("@/pages/NotFound"));
 
 function PageLoading() {
   return (
@@ -775,6 +776,15 @@ export default function AppRouter() {
               <Settings />
             </ProtectedRoute>
           }
+        />
+
+        {/* ================================================== */}
+        {/* NOT FOUND - must stay last */}
+        {/* ================================================== */}
+
+        <Route
+          path="*"
+          element={<NotFound />}
         />
 
       </Routes>

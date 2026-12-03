@@ -6,6 +6,8 @@ export interface Audit {
   name: string;
   framework_id: number;
   auditor_id: number;
+  // Resolved by the API so every role sees a name, not an id.
+  auditor_name?: string | null;
   scope: string;
   status: string;
   start_date: string;
