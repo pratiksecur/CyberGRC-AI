@@ -50,7 +50,13 @@ def test_risk_analyst_dashboard_is_own_scope(
     )
 
     assert dashboard["totalRisks"] == 1
-    assert dashboard["criticalRisks"] == 1
+
+    # The analyst's only risk scores 16, which is High, not Critical.
+    # This assertion used to expect 1 because dashboard_service counted
+    # `risk_score > 15` while every other surface used >= 20, so the
+    # dashboard card and the Executive Intelligence panel beside it
+    # disagreed about the same risk.
+    assert dashboard["criticalRisks"] == 0
 
 
 def test_employee_dashboard_is_own_risk_scope(

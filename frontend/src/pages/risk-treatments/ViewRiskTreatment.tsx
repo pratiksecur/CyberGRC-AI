@@ -364,7 +364,7 @@ export default function ViewRiskTreatment() {
               </p>
 
               <p className="mt-1 font-semibold text-slate-900">
-                User #{treatment.owner_id}
+                {treatment.owner_name ?? `User #${treatment.owner_id}`}
               </p>
 
             </div>
@@ -515,7 +515,7 @@ export default function ViewRiskTreatment() {
 
                         <p className="mt-1 font-semibold text-amber-900">
                           {treatment.accepted_by_id
-                            ? `User #${treatment.accepted_by_id}`
+                            ? treatment.accepted_by_name ?? `User #${treatment.accepted_by_id}`
                             : "Not yet decided"}
                         </p>
 

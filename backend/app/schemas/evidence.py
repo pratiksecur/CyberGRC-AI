@@ -46,6 +46,9 @@ class EvidenceResponse(BaseModel):
 
     uploaded_by: int
 
+    # Resolved on the server so every role sees a name, not an id.
+    uploaded_by_name: str | None = None
+
     uploaded_at: datetime
 
     model_config = ConfigDict(

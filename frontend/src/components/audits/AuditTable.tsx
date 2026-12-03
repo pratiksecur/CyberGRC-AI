@@ -11,6 +11,8 @@ interface Audit {
   name: string;
   framework_id: number;
   auditor_id: number;
+  // Resolved by the API so every role sees a name, not an id.
+  auditor_name?: string | null;
   status: string;
   start_date: string;
   end_date: string;
@@ -117,7 +119,7 @@ export default function AuditTable({
                   </td>
 
                   <td className="px-6 py-5">
-                    User #{audit.auditor_id}
+                    {audit.auditor_name ?? `User #${audit.auditor_id}`}
                   </td>
 
                   <td className="px-6 py-5">

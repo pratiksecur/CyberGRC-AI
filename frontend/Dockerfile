@@ -10,7 +10,10 @@ RUN npm ci
 
 COPY . .
 
-ARG VITE_API_URL=http://localhost:8000/api/v1
+# Relative by default: the app talks to /api on its own origin,
+# which nginx proxies to the backend. Override only to point the
+# browser at a different host.
+ARG VITE_API_URL=/api/v1
 ENV VITE_API_URL=$VITE_API_URL
 
 RUN npm run build
@@ -21,7 +24,9 @@ RUN npm run build
 # ============================================================
 FROM nginx:alpine
 
-ARG VITE_API_ORIGIN=http://localhost:8000
+# Extra origin for the CSP connect-src. Empty when the API is
+# same-origin, which it now is by default.
+ARG VITE_API_ORIGIN=
 
 # Remove default server configuration
 RUN rm -f /etc/nginx/conf.d/default.conf

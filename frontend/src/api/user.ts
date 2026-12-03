@@ -17,6 +17,10 @@ export interface VisibleUser {
 
 export interface ManagedUser extends VisibleUser {
   is_active: boolean;
+
+  // Who this person reports to. SUBORDINATES visibility is driven entirely
+  // by this field, so an administrator needs to be able to see it.
+  manager_id?: number | null;
 }
 
 export async function getCurrentUser(): Promise<CurrentUser> {

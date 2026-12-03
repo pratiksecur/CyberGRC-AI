@@ -10,6 +10,8 @@ export interface Risk {
   risk_score: number;
   status: string;
   owner_id: number;
+  // Resolved by the API so every role sees a name, not an id.
+  owner_name?: string | null;
   created_at: string;
   updated_at: string;
 }

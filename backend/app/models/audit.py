@@ -104,13 +104,30 @@ class Audit(Base):
 
     auditor = relationship(
         "User",
-        foreign_keys=[auditor_id]
+        foreign_keys=[auditor_id],
+        # selectin: the display name is read for every row in a list,
+        # so load all owners in one extra query instead of one per row.
+        lazy="selectin",
     )
 
     created_by = relationship(
         "User",
         foreign_keys=[created_by_id]
     )
+
+    # ------------------------------------------------------
+    # Display name
+    # ------------------------------------------------------
+    #
+    # The API used to return only the id, which left the UI showing
+    # "User #2" in tables. Resolving the name here keeps the lookup on
+    # the server, where the relationship already exists, so every role
+    # sees a name without needing the admin-only user list.
+
+    @property
+    def auditor_name(self) -> str | None:
+        return self.auditor.full_name if self.auditor else None
+
 
 
 @event.listens_for(Audit, "before_insert")

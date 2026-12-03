@@ -107,7 +107,7 @@ export default function RiskTable({ risks }: Props) {
               {/* Owner */}
 
               <td className="px-6 py-5">
-                User #{risk.owner_id}
+                {risk.owner_name ?? `User #${risk.owner_id}`}
               </td>
 
               {/* Created */}

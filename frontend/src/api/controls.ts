@@ -9,6 +9,8 @@ export interface Control {
   status: string;
   effectiveness: number;
   owner_id: number;
+  // Resolved by the API so every role sees a name, not an id.
+  owner_name?: string | null;
   created_at: string;
   updated_at: string;
 }

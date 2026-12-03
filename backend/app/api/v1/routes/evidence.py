@@ -36,9 +36,14 @@ from app.models.control import Control
 from app.models.evidence import Evidence
 from app.models.user import User
 from app.schemas.evidence import (
+    EvidenceCollectionWorkflowResponse,
+    EvidenceCoverageResponse,
     EvidenceCreate,
+    EvidenceIntelligenceItemResponse,
+    EvidenceIntelligenceResponse,
     EvidenceResponse,
     EvidenceUpdate,
+    MissingEvidenceResponse,
 )
 from app.services.evidence_service import (
     create_evidence,
@@ -48,13 +53,6 @@ from app.services.evidence_service import (
 
 from app.services.evidence_intelligence_service import (
     build_evidence_intelligence_report,
-)
-
-from app.schemas.evidence import (
-    EvidenceCreate,
-    EvidenceResponse,
-    EvidenceUpdate,
-    EvidenceIntelligenceResponse,
 )
 
 from app.core.upload_validation import (

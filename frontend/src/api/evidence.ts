@@ -10,6 +10,8 @@ export interface Evidence {
   file_name: string;
   file_path: string;
   uploaded_by: number;
+  // Resolved by the API so every role sees a name, not an id.
+  uploaded_by_name?: string | null;
   uploaded_at: string;
 }
 

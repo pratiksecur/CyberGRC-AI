@@ -79,6 +79,9 @@ class ControlResponse(BaseModel):
 
     owner_id: int
 
+    # Resolved on the server so every role sees a name, not an id.
+    owner_name: str | None = None
+
     created_by_id: int
 
     created_at: datetime

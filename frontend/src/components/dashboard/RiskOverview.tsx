@@ -9,6 +9,12 @@ import {
 
 import type { Risk } from "@/api/risks";
 
+import {
+  CRITICAL_RISK_SCORE,
+  countSince,
+  isCritical,
+} from "@/lib/riskSeverity";
+
 interface Props {
   risks: Risk[];
 }
@@ -24,7 +30,7 @@ export default function RiskOverview({
   ).length;
 
   const critical = risks.filter(
-    (risk) => risk.risk_score >= 15
+    (risk) => isCritical(risk.risk_score)
   ).length;
 
   const average =
@@ -37,6 +43,15 @@ export default function RiskOverview({
         ).toFixed(1)
       : "0";
 
+  // The only movement this data can actually support: risks whose created_at
+  // falls in the last seven days. How many risks were opened or closed today,
+  // or how the average score moved, would need history the API does not keep,
+  // so those cards show no trend rather than an invented one.
+  const addedThisWeek = countSince(
+    risks.map((risk) => risk.created_at),
+    7
+  );
+
   return (
 
     <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-4">
@@ -45,8 +60,12 @@ export default function RiskOverview({
             title="Total Risks"
             value={total}
             subtitle="All registered risks"
-            trend="+2 this week"
-            trendPositive={true}
+            trend={
+              addedThisWeek > 0
+                ? `+${addedThisWeek} this week`
+                : undefined
+            }
+            trendPositive={false}
             icon={ShieldCheck}
             iconColor="bg-blue-600"
         />
@@ -55,8 +74,6 @@ export default function RiskOverview({
             title="Open Risks"
             value={open}
             subtitle="Require attention"
-            trend="+1 today"
-            trendPositive={true}
             icon={ShieldAlert}
             iconColor="bg-amber-500"
         />
@@ -64,9 +81,7 @@ export default function RiskOverview({
         <StatCard
             title="Critical Risks"
             value={critical}
-            subtitle="Score ≥ 15"
-            trend="-1 today"
-            trendPositive={false}
+            subtitle={`Score ≥ ${CRITICAL_RISK_SCORE}`}
             icon={TriangleAlert}
             iconColor="bg-red-600"
         />
@@ -75,8 +90,6 @@ export default function RiskOverview({
             title="Average Score"
             value={average}
             subtitle="Overall risk level"
-            trend="+0.8"
-            trendPositive={true}
             icon={BarChart3}
             iconColor="bg-emerald-600"
         />

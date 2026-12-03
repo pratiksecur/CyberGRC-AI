@@ -186,7 +186,7 @@ export default function ViewEvidence() {
               </h2>
 
               <p>
-                User #{data.uploaded_by}
+                {data.uploaded_by_name ?? `User #${data.uploaded_by}`}
               </p>
 
             </div>

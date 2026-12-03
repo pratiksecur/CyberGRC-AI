@@ -21,6 +21,8 @@ interface Evidence {
   file_path: string;
   control_id: number;
   uploaded_by: number;
+  // Resolved by the API so every role sees a name, not an id.
+  uploaded_by_name?: string | null;
   uploaded_at: string;
 }
 
@@ -185,7 +187,7 @@ export default function EvidenceTable({
                   </td>
 
                   <td className="px-6 py-5">
-                    User #{item.uploaded_by}
+                    {item.uploaded_by_name ?? `User #${item.uploaded_by}`}
                   </td>
 
                   <td className="px-6 py-5">

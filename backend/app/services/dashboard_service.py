@@ -3,6 +3,7 @@ from datetime import date
 from sqlalchemy.orm import Session
 
 from app.auth.visibility import get_visible_user_ids
+from app.core.risk_severity import is_critical
 from app.models.risk import Risk
 from app.models.control import Control
 from app.models.evidence import Evidence
@@ -60,7 +61,7 @@ def get_dashboard_data(
     critical_risks = sum(
         1
         for risk in risks
-        if risk.risk_score > 15
+        if is_critical(risk.risk_score)
     )
 
     if total_risks > 0:

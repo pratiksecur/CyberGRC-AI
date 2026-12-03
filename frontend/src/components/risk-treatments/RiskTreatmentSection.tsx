@@ -341,7 +341,7 @@ export default function RiskTreatmentSection({
                             </p>
 
                             <p className="mt-1 font-medium text-slate-900">
-                              User #{treatment.owner_id}
+                              {treatment.owner_name ?? `User #${treatment.owner_id}`}
                             </p>
 
                           </div>

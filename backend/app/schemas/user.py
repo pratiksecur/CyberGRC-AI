@@ -52,6 +52,10 @@ class UserListResponse(BaseModel):
     email: EmailStr
     role: str
     is_active: bool = True
+
+    # Who this person reports to. SUBORDINATES scoping is driven entirely by
+    # this field, so an administrator needs to be able to see and verify it.
+    manager_id: int | None = None
     created_at: datetime
 
     model_config = ConfigDict(
