@@ -88,8 +88,25 @@ class Evidence(Base):
     uploader = relationship(
         "User",
         foreign_keys=[uploaded_by],
-        back_populates="uploaded_evidence"
+        back_populates="uploaded_evidence",
+        # selectin: the display name is read for every row in a list,
+        # so load all owners in one extra query instead of one per row.
+        lazy="selectin",
     )
+
+    # ------------------------------------------------------
+    # Display name
+    # ------------------------------------------------------
+    #
+    # The API used to return only the id, which left the UI showing
+    # "User #2" in tables. Resolving the name here keeps the lookup on
+    # the server, where the relationship already exists, so every role
+    # sees a name without needing the admin-only user list.
+
+    @property
+    def uploaded_by_name(self) -> str | None:
+        return self.uploader.full_name if self.uploader else None
+
 
 
 @event.listens_for(Evidence, "before_insert")

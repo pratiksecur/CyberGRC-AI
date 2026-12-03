@@ -297,6 +297,10 @@ class RiskTreatmentResponse(BaseModel):
 
     owner_id: int
 
+    # Resolved on the server so every role sees a name, not an id.
+    owner_name: str | None = None
+    accepted_by_name: str | None = None
+
     target_date: Optional[date]
 
     residual_likelihood: Optional[int]

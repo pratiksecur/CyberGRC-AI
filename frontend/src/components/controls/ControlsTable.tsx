@@ -13,6 +13,8 @@ interface Control {
   status: string;
   effectiveness: number;
   owner_id: number;
+  // Resolved by the API so every role sees a name, not an id.
+  owner_name?: string | null;
   created_at: string;
 }
 
@@ -153,7 +155,7 @@ export default function ControlsTable({
                   {/* Owner */}
 
                   <td className="px-6 py-5">
-                    User #{control.owner_id}
+                    {control.owner_name ?? `User #${control.owner_id}`}
                   </td>
 
                   {/* Created */}

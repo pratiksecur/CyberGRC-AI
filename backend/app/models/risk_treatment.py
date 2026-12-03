@@ -181,10 +181,33 @@ class RiskTreatment(Base):
         "User",
         foreign_keys=[owner_id],
         back_populates="risk_treatments",
+        # selectin: the display name is read for every row in a list,
+        # so load all owners in one extra query instead of one per row.
+        lazy="selectin",
     )
 
     accepted_by = relationship(
         "User",
         foreign_keys=[accepted_by_id],
         back_populates="accepted_risk_treatments",
+        # selectin: the display name is read for every row in a list,
+        # so load all owners in one extra query instead of one per row.
+        lazy="selectin",
     )
+
+    # ------------------------------------------------------
+    # Display name
+    # ------------------------------------------------------
+    #
+    # The API used to return only the id, which left the UI showing
+    # "User #2" in tables. Resolving the name here keeps the lookup on
+    # the server, where the relationship already exists, so every role
+    # sees a name without needing the admin-only user list.
+
+    @property
+    def owner_name(self) -> str | None:
+        return self.owner.full_name if self.owner else None
+
+    @property
+    def accepted_by_name(self) -> str | None:
+        return self.accepted_by.full_name if self.accepted_by else None

@@ -111,7 +111,10 @@ class Risk(Base):
     owner = relationship(
         "User",
         foreign_keys=[owner_id],
-        back_populates="risks"
+        back_populates="risks",
+        # selectin: the display name is read for every row in a list,
+        # so load all owners in one extra query instead of one per row.
+        lazy="selectin",
     )
 
     created_by = relationship(
@@ -153,6 +156,20 @@ class Risk(Base):
         cascade="all, delete-orphan",
         order_by="RiskResponseWorkflowRecord.created_at",
     )
+
+    # ------------------------------------------------------
+    # Display name
+    # ------------------------------------------------------
+    #
+    # The API used to return only the id, which left the UI showing
+    # "User #2" in tables. Resolving the name here keeps the lookup on
+    # the server, where the relationship already exists, so every role
+    # sees a name without needing the admin-only user list.
+
+    @property
+    def owner_name(self) -> str | None:
+        return self.owner.full_name if self.owner else None
+
 
 
 @event.listens_for(Risk, "before_insert")

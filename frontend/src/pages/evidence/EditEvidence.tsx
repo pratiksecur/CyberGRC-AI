@@ -158,7 +158,7 @@ export default function EditEvidence() {
 
             <input
               className="w-full rounded-lg border bg-slate-100 p-3"
-              value={`User #${data.uploaded_by}`}
+              value={data.uploaded_by_name ?? `User #${data.uploaded_by}`}
               disabled
             />
 

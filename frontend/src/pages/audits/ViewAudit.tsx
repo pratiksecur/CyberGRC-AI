@@ -192,7 +192,7 @@ export default function ViewAudit() {
                 </p>
 
                 <p className="mt-1 font-medium text-slate-900">
-                  User #{audit.auditor_id}
+                  {audit.auditor_name ?? `User #${audit.auditor_id}`}
                 </p>
               </div>
 

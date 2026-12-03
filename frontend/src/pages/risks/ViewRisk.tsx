@@ -376,7 +376,7 @@ export default function ViewRisk() {
                 </span>
 
                 <span>
-                  User #{data.owner_id}
+                  {data.owner_name ?? `User #${data.owner_id}`}
                 </span>
 
               </div>

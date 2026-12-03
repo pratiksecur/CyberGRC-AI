@@ -347,7 +347,7 @@ export default function ViewControl() {
 
               <DetailRow
                 label="Owner"
-                value={`User #${data.owner_id}`}
+                value={data.owner_name ?? `User #${data.owner_id}`}
               />
 
               <DetailRow

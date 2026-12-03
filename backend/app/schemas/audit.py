@@ -56,6 +56,9 @@ class AuditResponse(BaseModel):
 
     auditor_id: int
 
+    # Resolved on the server so every role sees a name, not an id.
+    auditor_name: str | None = None
+
     created_by_id: int
 
     scope: str

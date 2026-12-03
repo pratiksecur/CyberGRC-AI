@@ -75,6 +75,25 @@ export default function Users() {
   const busy =
     deactivate.isPending || activate.isPending || reset.isPending;
 
+  /*
+   * Reporting lines drive SUBORDINATES visibility: a GRC Manager sees the
+   * risks of everyone below them. The API returns manager_id but nothing
+   * displayed it, so the rule could not be checked from the UI.
+   */
+  function managerName(person: ManagedUser) {
+    if (person.manager_id == null) {
+      return <span className="text-slate-400">No manager</span>;
+    }
+
+    const manager = users?.find(
+      (candidate) => candidate.id === person.manager_id
+    );
+
+    return manager
+      ? manager.full_name
+      : `User #${person.manager_id}`;
+  }
+
   function renderActions(person: ManagedUser) {
     if (person.id === me?.id) {
       return <span className="text-sm text-slate-400">You</span>;
@@ -230,6 +249,7 @@ export default function Users() {
                 <th className="px-5 py-3 font-medium">Name</th>
                 <th className="px-5 py-3 font-medium">Email</th>
                 <th className="px-5 py-3 font-medium">Role</th>
+                <th className="px-5 py-3 font-medium">Reports to</th>
                 <th className="px-5 py-3 font-medium">Status</th>
                 <th className="px-5 py-3 font-medium">Actions</th>
               </tr>
@@ -238,7 +258,7 @@ export default function Users() {
             <tbody className="divide-y">
               {isLoading && (
                 <tr>
-                  <td colSpan={5} className="px-5 py-6 text-slate-400">
+                  <td colSpan={6} className="px-5 py-6 text-slate-400">
                     Loading...
                   </td>
                 </tr>
@@ -246,7 +266,7 @@ export default function Users() {
 
               {isError && (
                 <tr>
-                  <td colSpan={5} className="px-5 py-6 text-red-500">
+                  <td colSpan={6} className="px-5 py-6 text-red-500">
                     Unable to load users.
                   </td>
                 </tr>
@@ -262,6 +282,10 @@ export default function Users() {
                   </td>
                   <td className="px-5 py-4 capitalize text-slate-600">
                     {person.role.replaceAll("_", " ")}
+                  </td>
+
+                  <td className="px-5 py-4 text-slate-600">
+                    {managerName(person)}
                   </td>
                   <td className="px-5 py-4">
                     <span
