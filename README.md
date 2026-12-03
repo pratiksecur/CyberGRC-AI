@@ -567,7 +567,7 @@ It is safe to run again: existing frameworks are skipped, and nothing is edited 
 | API | http://localhost:8000 |
 | API documentation (Swagger) | http://localhost:8000/docs |
 
-Use `localhost` exactly as written. Sign-in uses cookies, and the app is built to call the API at `http://localhost:8000` (`VITE_API_URL` in `.env`), so opening it through another address, such as a network IP, needs matching `VITE_API_URL`, `VITE_API_ORIGIN` and `CORS_ORIGINS` settings. The API documentation pages are turned off when `API_DOCS_ENABLED=false`, which is the recommended production setting.
+The web app calls the API at the relative path `/api/v1`, which nginx proxies to the backend, so it works from any address the container is reachable on — `localhost`, a network IP or a hostname — with no rebuild. Only `CORS_ORIGINS` and `ALLOWED_HOSTS` need to list the address you use. Port 8000 is published to this machine only (`127.0.0.1`), for Swagger and local scripts; the app itself does not use it. The API documentation pages are turned off when `API_DOCS_ENABLED=false`, which is the recommended production setting.
 
 For production settings (hosts, HTTPS, proxy, metrics), read `docs/PRODUCTION_DEPLOYMENT.md`.
 

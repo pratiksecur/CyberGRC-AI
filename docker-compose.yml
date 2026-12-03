@@ -86,6 +86,13 @@ services:
       ALGORITHM: ${ALGORITHM:-HS256}
       ACCESS_TOKEN_EXPIRE_MINUTES: ${ACCESS_TOKEN_EXPIRE_MINUTES:-30}
 
+      # nginx now sits in front of the API, so uvicorn must read
+      # X-Forwarded-For. Without this every request looks like it came from
+      # the nginx container, which would make the audit trail's IP column
+      # useless and turn per-IP login lockout into a global one.
+      PROXY_HEADERS_ENABLED: ${PROXY_HEADERS_ENABLED:-true}
+      FORWARDED_ALLOW_IPS: ${FORWARDED_ALLOW_IPS:-*}
+
       MAX_REQUEST_BODY_BYTES: ${MAX_REQUEST_BODY_BYTES:-12582912}
       MAX_UPLOAD_SIZE_BYTES: ${MAX_UPLOAD_SIZE_BYTES:-10485760}
 
@@ -104,7 +111,12 @@ services:
       - uploads_data:/app/uploads
 
     ports:
-      - "8000:8000"
+      # Loopback only. The app reaches the backend through the nginx proxy on
+      # 5173, so nothing outside this machine needs port 8000. It stays
+      # published locally for Swagger, `npm run dev` and the ops scripts, but
+      # the LAN can no longer reach uvicorn directly and spoof
+      # X-Forwarded-For into the audit trail.
+      - "127.0.0.1:8000:8000"
 
     extra_hosts:
       - "host.docker.internal:host-gateway"
@@ -134,8 +146,8 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
       args:
-        VITE_API_URL: ${VITE_API_URL:-http://localhost:8000/api/v1}
-        VITE_API_ORIGIN: ${VITE_API_ORIGIN:-http://localhost:8000}
+        VITE_API_URL: ${VITE_API_URL:-/api/v1}
+        VITE_API_ORIGIN: ${VITE_API_ORIGIN:-}
 
     container_name: cybergrc-frontend
     restart: unless-stopped
